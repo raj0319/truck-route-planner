@@ -193,7 +193,8 @@ function CheckpointMarker({ checkpoint: cp, index }: { checkpoint: Checkpoint; i
       radius={cp.risk >= 2 ? 7 : 5}
       pathOptions={{ color: '#fff', weight: 2, fillColor: color, fillOpacity: 1 }}
     >
-      <Popup>
+      {/* Explicit pane: inside the checkpoints pane the popup would sit under the map labels. */}
+      <Popup pane="popupPane">
         <div className="cp-popup">
           <div className="cp-popup-head">
             <strong>Checkpoint {index + 1}</strong>
