@@ -2,7 +2,7 @@
 
 A React + Django app that helps a truck driver choose between route options using the forecast weather at the time the truck will actually reach each part of the route, together with load weight and travel time.
 
-**Live demo:** https://truck-weather-router-z3xu.onrender.com (free Render instance: the first load after it has been idle can take up to a minute) · **Walkthrough:** _add Loom link_
+**Live demo:** https://truck-weather-router-z3xu.onrender.com (free Render instance: the first load after it has been idle can take up to a minute) · **Walkthrough video:** https://truck-route-walkthrough.onrender.com
 
 ## What it does
 
