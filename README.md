@@ -2,7 +2,7 @@
 
 A React + Django app that helps a truck driver choose between route options using the forecast weather at the time the truck will actually reach each part of the route, together with load weight and travel time.
 
-**Live demo:** _add link after deploy_ · **Walkthrough:** _add Loom link_
+**Live demo:** https://truck-weather-router-z3xu.onrender.com (free Render instance: the first load after it has been idle can take up to a minute) · **Walkthrough:** _add Loom link_
 
 ## What it does
 
@@ -19,7 +19,7 @@ A React + Django app that helps a truck driver choose between route options usin
 | Backend | Django 5 + DRF | Request validation and a thin JSON API |
 | Routing | [OSRM](https://project-osrm.org/) public server | Free, no key, returns per-segment durations |
 | Weather | [Open-Meteo](https://open-meteo.com/) hourly forecast | Free, no key, many locations per request, mph / inch units |
-| Geocoding | [Photon](https://photon.komoot.io/) | Free autocomplete built on OpenStreetMap |
+| Geocoding | [Photon](https://photon.komoot.io/) | Free autocomplete built on OpenStreetMap. Falls back to Open-Meteo geocoding (city names only) when Photon can't be reached |
 | Basemap | Esri World Light Gray | Neutral background, so the heatmap colours stand out |
 
 No database is needed. Responses from third-party APIs are cached in memory.
