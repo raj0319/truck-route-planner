@@ -97,3 +97,26 @@ class HeatmapApiTests(SimpleTestCase):
         self.assertEqual(cells[0]["wind"][0], 30)
         self.assertEqual(cells[0]["precip"][0], 20)
         self.assertEqual(cells[0]["risk"][0] // 10, 1)  # Moderate
+
+
+@override_settings(CACHES={"default": {"BACKEND": "django.core.cache.backends.dummy.DummyCache"}})
+class GeocodeFallbackTests(SimpleTestCase):
+    def test_falls_back_when_photon_is_unreachable(self):
+        open_meteo = {"results": [
+            {"name": "Denver", "admin1": "Colorado", "country": "United States",
+             "latitude": 39.74, "longitude": -104.98},
+        ]}
+
+        def fake_get_json(url, params=None, timeout=None):
+            if "photon" in url:
+                raise UpstreamError("connection refused")
+            self.assertEqual(params["name"], "Denver")
+            return open_meteo
+
+        with mock.patch("routing.services.geocode.get_json", side_effect=fake_get_json):
+            resp = self.client.get("/api/geocode", {"q": "Denver, CO"})
+
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["results"], [
+            {"label": "Denver, Colorado, United States", "lat": 39.74, "lon": -104.98},
+        ])

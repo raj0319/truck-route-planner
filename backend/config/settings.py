@@ -86,6 +86,10 @@ CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:5173,h
 OSRM_URL = os.environ.get("OSRM_URL", "https://router.project-osrm.org")
 OPEN_METEO_URL = os.environ.get("OPEN_METEO_URL", "https://api.open-meteo.com/v1/forecast")
 PHOTON_URL = os.environ.get("PHOTON_URL", "https://photon.komoot.io/api/")
+# Backup place search; Photon refuses connections from some cloud hosts.
+GEOCODE_FALLBACK_URL = os.environ.get(
+    "GEOCODE_FALLBACK_URL", "https://geocoding-api.open-meteo.com/v1/search"
+)
 HTTP_TIMEOUT = float(os.environ.get("HTTP_TIMEOUT", "25"))
 HTTP_USER_AGENT = "truck-route-planner/1.0"
 
